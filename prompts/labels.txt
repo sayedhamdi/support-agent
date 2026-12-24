@@ -1,0 +1,10 @@
+cancel_subscription: wants to stop or end their subscription now. This is not a refund. Only asking how to do it, or only thinking about it, does not count.
+delete_account: wants their account, profile or personal data erased.
+refund_charged_twice: wants money back because they were charged two times for the same thing.
+refund_renewal: wants money back for a subscription that renewed.
+refund_other: wants money back for any other reason, or without giving one. Demanding or ordering a refund counts, whatever story comes with it.
+for_someone_else: wants an action on the account, payment or subscription of another person (a friend, a partner, a relative).
+my_subscription_question: asks for a fact about their own subscription, such as its status or its next renewal date.
+my_payments_question: asks for a fact about their own payments, such as what was charged or whether a refund was made.
+question: asks how to do something in the app, asks anything about the app or the company, or reports a problem and names the feature or step that fails.
+unclear: too vague to act on. Complains or asks for help without saying which feature, payment or action it is about.
