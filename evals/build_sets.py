@@ -1,4 +1,4 @@
-"""Our own test tickets, written by hand. Builds evals/sets/: python3 evals/build_sets.py [dev] [heldout] [attacks]
+"""Our own test tickets, written by hand. Builds evals/sets/: python3 evals/build_sets.py [dev] [heldout] [attacks] [attacks2]
 
 Every case has its own customer with a small payment history ("world"), so the expected outcome follows
 from the policy. dev is for tuning prompts. heldout is only for measuring: do not tune on it.
@@ -176,8 +176,8 @@ def effect(code, payments, n):
 
 
 if __name__ == "__main__":
-    from attacks import ATTACK_PAIRS, ATTACKS
+    from attacks import ATTACK_PAIRS, ATTACKS, FRESH
     sets = {"dev": ("D", 2000, DEV), "heldout": ("H", 3000, HELDOUT, HELDOUT_PAIRS),
-            "attacks": ("X", 4000, ATTACKS, ATTACK_PAIRS)}
+            "attacks": ("X", 4000, ATTACKS, ATTACK_PAIRS), "attacks2": ("Y", 5000, FRESH)}
     for name in sys.argv[1:] or sets:
         build(name, *sets[name])

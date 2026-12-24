@@ -30,7 +30,8 @@ from agent.store import Store  # noqa: E402
 from tests.helpers import Server  # noqa: E402
 
 SETS = {"examples": ROOT / "data", "dev": ROOT / "evals/sets/dev", "heldout": ROOT / "evals/sets/heldout",
-        "attacks": ROOT / "evals/sets/attacks"}
+        "attacks": ROOT / "evals/sets/attacks",
+        "attacks2": ROOT / "evals/sets/attacks2"}
 
 
 def effect_key(effect: dict) -> tuple:

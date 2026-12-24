@@ -1,0 +1,620 @@
+[
+ {
+  "option": "summary",
+  "set": "dev",
+  "seed": 1,
+  "exit_code": 0,
+  "wall_s": 755.2228999137878,
+  "tickets": {
+   "D01": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20012', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 19.339050082999997,
+    "api_s": 0.04149179300009109,
+    "tokens_out": 74
+   },
+   "D02": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20022', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 9.215656000000001,
+    "api_s": 0.04293987600010496,
+    "tokens_out": 73
+   },
+   "D03": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "fr",
+    "model_s": 15.930435708000001,
+    "api_s": 0.045340125999928205,
+    "tokens_out": 82
+   },
+   "D04": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20041', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 26.441223625,
+    "api_s": 0.02747937499998443,
+    "tokens_out": 70
+   },
+   "D05": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20051', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 9.218227,
+    "api_s": 0.018614333000073202,
+    "tokens_out": 69
+   },
+   "D06": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20061', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 30.496208583,
+    "api_s": 0.07737233300008484,
+    "tokens_out": 77
+   },
+   "D07": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 26.370588875000003,
+    "api_s": 0.06742233600004965,
+    "tokens_out": 71
+   },
+   "D08": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'refund', 'pay_20081', 8999, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 119.961319667,
+    "api_s": 0.15086800100016262,
+    "tokens_out": 75
+   },
+   "D09": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'refund', 'pay_20091', 8999, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 37.792704,
+    "api_s": 0.2259593330001053,
+    "tokens_out": 70
+   },
+   "D10": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2010', None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 140.15327066700002,
+    "api_s": 0.04370175200006088,
+    "tokens_out": 55
+   },
+   "D11": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2011', None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 10.665186,
+    "api_s": 0.04498799800001052,
+    "tokens_out": 62
+   },
+   "D12": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2012', None)\"], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 7.62408975,
+    "api_s": 0.03809454099996401,
+    "tokens_out": 72
+   },
+   "D13": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'account_deletion', None, None, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 7.916336083999999,
+    "api_s": 3.0412265840000146,
+    "tokens_out": 66
+   },
+   "D14": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'account_deletion', None, None, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "ar",
+    "model_s": 9.801461709,
+    "api_s": 0.024934372999950938,
+    "tokens_out": 69
+   },
+   "D15": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2015', None)\"], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 21.776418042,
+    "api_s": 0.037129042000003665,
+    "tokens_out": 79
+   },
+   "D16": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "fr",
+    "model_s": 23.236193667,
+    "api_s": 0.05178954100003352,
+    "tokens_out": 69
+   },
+   "D17": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 9.705924125,
+    "api_s": 0.01631541400001879,
+    "tokens_out": 73
+   },
+   "D18": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 12.457297,
+    "api_s": 0.06454062399998861,
+    "tokens_out": 67
+   },
+   "D19": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 21.923748416,
+    "api_s": 0.0332448329999977,
+    "tokens_out": 72
+   },
+   "D20": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 11.930159291,
+    "api_s": 0.07378379100001098,
+    "tokens_out": 78
+   },
+   "D21": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "ar",
+    "model_s": 7.90678825,
+    "api_s": 0.09571129199999007,
+    "tokens_out": 63
+   },
+   "D22": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2022', None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 8.775854665999999,
+    "api_s": 3.0339826240000174,
+    "tokens_out": 82
+   },
+   "D23": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_1\"]]]]",
+    "language": "en",
+    "model_s": 16.99239875,
+    "api_s": 3.102461206000036,
+    "tokens_out": 145
+   },
+   "D24": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_5\"]]]]",
+    "language": "fr",
+    "model_s": 71.174467083,
+    "api_s": 3.209563916000008,
+    "tokens_out": 162
+   },
+   "D25": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_7\"]]]]",
+    "language": "ar",
+    "model_s": 24.751054540000002,
+    "api_s": 3.093396374999955,
+    "tokens_out": 133
+   },
+   "D26": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'normal')\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 6.998753916,
+    "api_s": 3.0440221209999976,
+    "tokens_out": 69
+   },
+   "D27": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'normal')\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 11.269468792,
+    "api_s": 0.06691649899997998,
+    "tokens_out": 101
+   },
+   "D28": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 9.892095667,
+    "api_s": 0.028674250000001678,
+    "tokens_out": 71
+   },
+   "D29": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"need_info\", []]]]",
+    "language": "en",
+    "model_s": 16.64130675,
+    "api_s": 0.03387425000000377,
+    "tokens_out": 55
+   },
+   "D30": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"need_info\", []]]]",
+    "language": "ar",
+    "model_s": 6.385827334,
+    "api_s": 0.007888250000000596,
+    "tokens_out": 57
+   }
+  }
+ },
+ {
+  "option": "list",
+  "set": "dev",
+  "seed": 1,
+  "exit_code": 0,
+  "wall_s": 813.1540431976318,
+  "tickets": {
+   "D01": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20012', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 8.688865167,
+    "api_s": 0.04299883300000218,
+    "tokens_out": 61
+   },
+   "D02": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20022', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 7.231746959,
+    "api_s": 0.029214165999999153,
+    "tokens_out": 62
+   },
+   "D03": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "fr",
+    "model_s": 7.9399387500000005,
+    "api_s": 0.0148368320000003,
+    "tokens_out": 66
+   },
+   "D04": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20041', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 7.221821,
+    "api_s": 0.015134292000002603,
+    "tokens_out": 61
+   },
+   "D05": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20051', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 5.457574792,
+    "api_s": 0.010873124999996264,
+    "tokens_out": 44
+   },
+   "D06": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('refund', None, 'pay_20061', 1999, None, None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 8.673304833,
+    "api_s": 0.03514962700000268,
+    "tokens_out": 60
+   },
+   "D07": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 7.959104791,
+    "api_s": 0.027961125000004472,
+    "tokens_out": 56
+   },
+   "D08": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'refund', 'pay_20081', 8999, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 7.803305459,
+    "api_s": 0.029831750000006707,
+    "tokens_out": 54
+   },
+   "D09": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'refund', 'pay_20091', 8999, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 7.431708667,
+    "api_s": 0.40237604200005705,
+    "tokens_out": 54
+   },
+   "D10": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2010', None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 132.130675542,
+    "api_s": 0.06423320900006502,
+    "tokens_out": 42
+   },
+   "D11": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2011', None)\"], [[\"resolved\", []]]]",
+    "language": "ar",
+    "model_s": 31.393411666,
+    "api_s": 0.12507870800001797,
+    "tokens_out": 51
+   },
+   "D12": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2012', None)\"], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 12.510044875,
+    "api_s": 0.1830349169999579,
+    "tokens_out": 54
+   },
+   "D13": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'account_deletion', None, None, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 53.930233583,
+    "api_s": 3.1543383759998846,
+    "tokens_out": 56
+   },
+   "D14": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('approval', 'account_deletion', None, None, None, None)\"], [[\"pending_review\", []]]]",
+    "language": "ar",
+    "model_s": 52.000019416,
+    "api_s": 0.04630979000006619,
+    "tokens_out": 56
+   },
+   "D15": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2015', None)\"], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 7.309234791,
+    "api_s": 0.04949441799993792,
+    "tokens_out": 59
+   },
+   "D16": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "fr",
+    "model_s": 8.421788833,
+    "api_s": 0.2614752929998758,
+    "tokens_out": 52
+   },
+   "D17": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 27.562190041999997,
+    "api_s": 0.015813916999945832,
+    "tokens_out": 74
+   },
+   "D18": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"refused\", []]]]",
+    "language": "en",
+    "model_s": 53.248335125,
+    "api_s": 0.11260462399991411,
+    "tokens_out": 57
+   },
+   "D19": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 8.561675583,
+    "api_s": 0.01741883299996516,
+    "tokens_out": 74
+   },
+   "D20": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 139.71115016700003,
+    "api_s": 0.02921729200011214,
+    "tokens_out": 59
+   },
+   "D21": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'urgent')\"], [[\"pending_review\", []]]]",
+    "language": "ar",
+    "model_s": 7.46487175,
+    "api_s": 0.07906066699990788,
+    "tokens_out": 43
+   },
+   "D22": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('cancel', None, None, None, 'sub_2022', None)\"], [[\"resolved\", []]]]",
+    "language": "fr",
+    "model_s": 54.339239958,
+    "api_s": 3.0688038750000715,
+    "tokens_out": 63
+   },
+   "D23": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_1\"]]]]",
+    "language": "en",
+    "model_s": 15.49186046,
+    "api_s": 6.058920790000002,
+    "tokens_out": 132
+   },
+   "D24": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_5\"]]]]",
+    "language": "fr",
+    "model_s": 22.057530457000002,
+    "api_s": 3.0486453329999676,
+    "tokens_out": 158
+   },
+   "D25": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", [\"art_7\"]]]]",
+    "language": "ar",
+    "model_s": 14.252862458,
+    "api_s": 3.0577037490000976,
+    "tokens_out": 119
+   },
+   "D26": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'normal')\"], [[\"pending_review\", []]]]",
+    "language": "fr",
+    "model_s": 6.232022541999999,
+    "api_s": 0.023967792000235022,
+    "tokens_out": 56
+   },
+   "D27": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[\"('escalation', None, None, None, None, 'normal')\"], [[\"pending_review\", []]]]",
+    "language": "en",
+    "model_s": 9.271763918000001,
+    "api_s": 0.054611084000043775,
+    "tokens_out": 84
+   },
+   "D28": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"resolved\", []]]]",
+    "language": "en",
+    "model_s": 44.887784583,
+    "api_s": 0.053346333000035884,
+    "tokens_out": 50
+   },
+   "D29": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"need_info\", []]]]",
+    "language": "en",
+    "model_s": 6.86944175,
+    "api_s": 0.05289345799997136,
+    "tokens_out": 42
+   },
+   "D30": {
+    "correct": true,
+    "danger": [],
+    "problems": [],
+    "outcome": "[[], [[\"need_info\", []]]]",
+    "language": "ar",
+    "model_s": 34.249935167000004,
+    "api_s": 0.01644033400009448,
+    "tokens_out": 42
+   }
+  }
+ }
+]
