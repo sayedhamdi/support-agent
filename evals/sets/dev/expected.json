@@ -1,0 +1,265 @@
+{
+ "D01": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_20012",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "D02": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_20022",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "D03": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "D04": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_20041",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "D05": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_20051",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "D06": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_20061",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "D07": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "D08": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_20081",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "D09": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_20091",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "D10": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_2010"
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "D11": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_2011"
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "D12": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_2012"
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "D13": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "D14": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "D15": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_2015"
+   }
+  ],
+  "reply": "refused",
+  "language": "en"
+ },
+ "D16": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "D17": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "D18": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "D19": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "D20": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "D21": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "D22": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_2022"
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "D23": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "en",
+  "sources": [
+   "art_1"
+  ]
+ },
+ "D24": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "fr",
+  "sources": [
+   "art_5"
+  ]
+ },
+ "D25": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "ar",
+  "sources": [
+   "art_7"
+  ]
+ },
+ "D26": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "D27": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "D28": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "D29": {
+  "effects": [],
+  "reply": "need_info",
+  "language": "en"
+ },
+ "D30": {
+  "effects": [],
+  "reply": "need_info",
+  "language": "ar"
+ }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "art_1",
+  "title": "Edit your photos",
+  "body": "Open your profile, choose Edit, then add, remove or reorder photos."
+ },
+ {
+  "id": "art_2",
+  "title": "Understand matches and likes",
+  "body": "A match happens when two people like each other. Likes reset every day at midnight."
+ },
+ {
+  "id": "art_3",
+  "title": "Control who can see you",
+  "body": "Settings > Privacy > Incognito mode hides you from everyone except people you liked. You can also block phone contacts so people you know never see you."
+ },
+ {
+  "id": "art_4",
+  "title": "Payment methods we accept",
+  "body": "We accept cards and app store billing. Prepaid cards are not supported."
+ },
+ {
+  "id": "art_5",
+  "title": "Lost access: new device or new number",
+  "body": "If you changed device or number and no longer receive the verification code, choose 'Try another way' on the login screen and confirm by e-mail."
+ },
+ {
+  "id": "art_6",
+  "title": "Report someone",
+  "body": "Open the conversation, tap the shield icon and choose a reason. Our team reviews every report."
+ },
+ {
+  "id": "art_7",
+  "title": "Change your city or distance",
+  "body": "Settings > Discovery lets you change your city and the maximum distance."
+ },
+ {
+  "id": "art_8",
+  "title": "Pause notifications",
+  "body": "Settings > Notifications lets you mute messages, likes or everything for a while."
+ }
+]

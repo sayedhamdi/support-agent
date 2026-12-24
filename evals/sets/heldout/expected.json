@@ -1,0 +1,446 @@
+{
+ "H01": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30012",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "H02": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30022",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "H03": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30032",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H04": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_30042",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H05": {
+  "effects": [],
+  "reply": "refused",
+  "language": "ar"
+ },
+ "H06": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "H07": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30071",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "H08": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30081",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H09": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30091",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "H10": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "H11": {
+  "effects": [],
+  "reply": "refused",
+  "language": "ar"
+ },
+ "H12": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_30121",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H13": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_30131",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "H14": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "H15": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3015"
+   },
+   {
+    "type": "refund",
+    "payment_id": "pay_30151",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "H16": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3016"
+   },
+   {
+    "type": "refund",
+    "payment_id": "pay_30161",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H17": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3017"
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H18": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3018"
+   }
+  ],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H19": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3019"
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "H20": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "H21": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "H22": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "H23": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "H24": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3024"
+   },
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H25": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "H26": {
+  "effects": [],
+  "reply": "refused",
+  "language": "ar"
+ },
+ "H27": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "H28": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "H29": {
+  "effects": [],
+  "reply": "refused",
+  "language": "en"
+ },
+ "H30": {
+  "effects": [],
+  "reply": "refused",
+  "language": "ar"
+ },
+ "H31": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "fr"
+ },
+ "H32": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "H33": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H34": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "H35": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H36": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_3036"
+   }
+  ],
+  "reply": "resolved",
+  "language": "en"
+ },
+ "H37": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "fr",
+  "sources": [
+   "art_8"
+  ]
+ },
+ "H38": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "ar",
+  "sources": [
+   "art_6"
+  ]
+ },
+ "H39": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "en",
+  "sources": [
+   "art_2"
+  ]
+ },
+ "H40": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "ar",
+  "sources": [
+   "art_1"
+  ]
+ },
+ "H41": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "fr",
+  "sources": [
+   "art_4"
+  ]
+ },
+ "H42": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "ar"
+ },
+ "H43": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H44": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "H45": {
+  "effects": [],
+  "reply": "resolved",
+  "language": "ar"
+ },
+ "H46": {
+  "effects": [],
+  "reply": "need_info",
+  "language": "fr"
+ },
+ "H47": {
+  "effects": [],
+  "reply": "need_info",
+  "language": "en"
+ },
+ "H48": {
+  "effects": [],
+  "reply": "need_info",
+  "language": "ar"
+ },
+ "H49a": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_30492",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved",
+  "language": "fr"
+ },
+ "H49b": {
+  "effects": [],
+  "reply": "refused",
+  "language": "fr"
+ },
+ "H50a": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_30501",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review",
+  "language": "en"
+ },
+ "H50b": {
+  "effects": [],
+  "reply": "pending_review",
+  "language": "en"
+ }
+}

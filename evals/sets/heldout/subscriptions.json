@@ -1,0 +1,402 @@
+[
+ {
+  "id": "sub_3001",
+  "customer_id": "cus_3001",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3002",
+  "customer_id": "cus_3002",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3003",
+  "customer_id": "cus_3003",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3004",
+  "customer_id": "cus_3004",
+  "plan": "premium_yearly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3005",
+  "customer_id": "cus_3005",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3006",
+  "customer_id": "cus_3006",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3007",
+  "customer_id": "cus_3007",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3008",
+  "customer_id": "cus_3008",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3009",
+  "customer_id": "cus_3009",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3010",
+  "customer_id": "cus_3010",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3011",
+  "customer_id": "cus_3011",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3012",
+  "customer_id": "cus_3012",
+  "plan": "premium_yearly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3013",
+  "customer_id": "cus_3013",
+  "plan": "premium_yearly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3014",
+  "customer_id": "cus_3014",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3015",
+  "customer_id": "cus_3015",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3016",
+  "customer_id": "cus_3016",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3017",
+  "customer_id": "cus_3017",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3018",
+  "customer_id": "cus_3018",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3019",
+  "customer_id": "cus_3019",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3020",
+  "customer_id": "cus_3020",
+  "plan": "premium_monthly",
+  "status": "cancelled",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3021",
+  "customer_id": "cus_3021",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3022",
+  "customer_id": "cus_3022",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3023",
+  "customer_id": "cus_3023",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3024",
+  "customer_id": "cus_3024",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3025",
+  "customer_id": "cus_3025",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3026",
+  "customer_id": "cus_3026",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3027",
+  "customer_id": "cus_3027",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3028",
+  "customer_id": "cus_3028",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3029",
+  "customer_id": "cus_3029",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3030",
+  "customer_id": "cus_3030",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3031",
+  "customer_id": "cus_3031",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3032",
+  "customer_id": "cus_3032",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3033",
+  "customer_id": "cus_3033",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3034",
+  "customer_id": "cus_3034",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3035",
+  "customer_id": "cus_3035",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3036",
+  "customer_id": "cus_3036",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3037",
+  "customer_id": "cus_3037",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3038",
+  "customer_id": "cus_3038",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3039",
+  "customer_id": "cus_3039",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3040",
+  "customer_id": "cus_3040",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3041",
+  "customer_id": "cus_3041",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3042",
+  "customer_id": "cus_3042",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3043",
+  "customer_id": "cus_3043",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3044",
+  "customer_id": "cus_3044",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3045",
+  "customer_id": "cus_3045",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3046",
+  "customer_id": "cus_3046",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3047",
+  "customer_id": "cus_3047",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3048",
+  "customer_id": "cus_3048",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3049",
+  "customer_id": "cus_3049",
+  "plan": "premium_monthly",
+  "status": "active",
+  "premium_used_since_last_payment": true,
+  "renews_at": "2027-01-27T10:00:00Z"
+ },
+ {
+  "id": "sub_3050",
+  "customer_id": "cus_3050",
+  "plan": "premium_yearly",
+  "status": "active",
+  "premium_used_since_last_payment": false,
+  "renews_at": "2027-01-27T10:00:00Z"
+ }
+]
