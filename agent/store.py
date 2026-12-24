@@ -34,11 +34,13 @@ class StateLocked(Exception):
 class Store:
     def __init__(self, folder: Path, exclusive: bool = True):
         folder.mkdir(parents=True, exist_ok=True)
+        self._lock_file = None
         if exclusive:  # two agents on one state folder would race; the OS drops this lock on kill -9
             self._lock_file = open(folder / "lock", "w")
             try:
                 fcntl.flock(self._lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError:
+                self._lock_file.close()
                 raise StateLocked(f"another agent is already using {folder}")
         self.run_id = f"{time.time():.3f}"
         self.lock = threading.RLock()
@@ -50,6 +52,8 @@ class Store:
 
     def close(self) -> None:
         self.db.close()
+        if self._lock_file:
+            self._lock_file.close()
 
     # --- plans ---
     def has_plan(self, ticket_id: str) -> bool:
