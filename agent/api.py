@@ -50,6 +50,8 @@ class Api:
 
     def _call(self, method: str, path: str, body: Optional[dict], key: Optional[str], log: Log) -> Any:
         for attempt in range(1, MAX_ATTEMPTS + 1):
+            if method == "POST":  # so that a write interrupted by a crash still shows up in the trace
+                log("sending", {"path": path, "key": key, "attempt": attempt})
             started = time.monotonic()
             status, answer, problem = self._once(method, path, body, key)
             log("api", {"method": method, "path": path, "body": body, "key": key, "attempt": attempt,

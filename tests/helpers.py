@@ -17,9 +17,13 @@ class Server:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
         self.url, self.ledger_file = f"http://127.0.0.1:{port}", Path(folder) / "ledger.jsonl"
-        command = [sys.executable, str(ROOT / "server.py"), "--data", str(data), "--port", str(port),
-                   "--ledger", str(self.ledger_file), "--seed", str(seed), "--reset"]
-        self.process = subprocess.Popen(command + (["--faults"] if faults else []), stdout=subprocess.DEVNULL,
+        self.command = [sys.executable, str(ROOT / "server.py"), "--data", str(data), "--port", str(port),
+                   "--ledger", str(self.ledger_file), "--seed", str(seed)] + (["--faults"] if faults else [])
+        self.start("--reset")
+
+    def start(self, *extra):
+        """Without --reset the server rebuilds its state from the ledger, as after a restart."""
+        self.process = subprocess.Popen(self.command + list(extra), stdout=subprocess.DEVNULL,
                                         stderr=subprocess.DEVNULL)  # it complains whenever a test kills the agent
         for _ in range(200):
             try:

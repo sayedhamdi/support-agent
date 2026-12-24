@@ -1,4 +1,6 @@
 """End to end: the real run.sh against the real server.py, with recorded model answers."""
+import contextlib
+import io
 import json
 import os
 import random
@@ -10,6 +12,10 @@ import unittest
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
+from agent.api import Api
+from agent.llm import Recorded
+from agent.runner import Runner
+from agent.store import Store
 from evals.run import score_ticket
 from tests.helpers import ROOT, Server, ServerCase
 
@@ -84,6 +90,42 @@ class EndToEnd(ServerCase, unittest.TestCase):
         server = self.serve()
         self.assertEqual(run(self.folder, server, [{**TICKETS[0], "customer_id": "cus_0"}]).returncode, 0)
         self.assertEqual([w["type"] for w in server.ledger()], ["escalation", "reply"])
+
+
+    def test_malformed_tickets_do_not_stop_the_others(self):
+        good, server = TICKETS[1], self.serve()
+        broken = [{"ticket_id": "B1", "customer_id": "cus_103", "text": TICKETS[2]["text"]},
+                  {**TICKETS[2], "ticket_id": "B2", "created_at": "yesterday"}, {**TICKETS[0], "ticket_id": "B3", "text": None},
+                  {**TICKETS[10], "ticket_id": "B4", "created_at": None}, {"ticket_id": "B5"}, {"text": "no id"}, "not a ticket"]
+        result = run(self.folder, server, broken + [good])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("2 ticket(s) without a ticket_id", result.stderr)
+        self.assertEqual(mistakes(server.ledger(), [good]), {})
+        replies = {w["data"]["ticket_id"] for w in server.ledger() if w["type"] == "reply"}
+        self.assertEqual(replies, {"B1", "B2", "B3", "B4", "B5", good["ticket_id"]})
+        priorities = {w["data"]["ticket_id"]: w["data"]["priority"] for w in server.ledger() if w["type"] == "escalation"}
+        self.assertEqual(priorities, {"B1": "normal", "B2": "normal", "B3": "normal", "B4": "urgent", "B5": "normal"})
+
+    def test_api_goes_down_in_the_middle_and_comes_back(self):
+        server = self.serve()
+        store = Store(self.folder / "state")
+        self.addCleanup(store.close)
+        api = Api(server.url, sleep=lambda s: None)
+        send, writes = api.post, []
+
+        def post_until_outage(*args):
+            if len(writes) == 5:
+                server.stop()
+            writes.append(args)
+            return send(*args)
+        api.post = post_until_outage
+        runner = Runner(api, store, Recorded(ROOT / "tests/recorded.json"), "summary")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertGreater(runner.run(TICKETS), 0)
+            self.assertLess(len(server.ledger()), 20)
+            server.start()
+            self.assertEqual(runner.run(TICKETS), 0)
+        self.assertEqual(mistakes(server.ledger()), {})
 
 
 class Crashes(ServerCase, unittest.TestCase):

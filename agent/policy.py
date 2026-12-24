@@ -6,7 +6,7 @@ make, which reply status it leads to, and which reply template explains it to th
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Iterable, List, Optional
 
 REFUND_LIMIT_CENTS = 5000
@@ -35,23 +35,24 @@ class Decision:
 
 
 def parse_time(value: str) -> datetime:
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
 # --- P2 and P3: refunds ---------------------------------------------------------------------------
 
 def refund(request: str, payments: List[dict], subscriptions: List[dict], ticket_date: datetime,
-           named_ids: Iterable[str] = (), pending_approvals: Iterable[str] = ()) -> List[Decision]:
+           named_ids: Iterable[str] = (), pending_approvals: Iterable[str] = ()) -> Decision:
     """Decide a refund request. `payments` must contain only the authenticated customer's payments."""
     named = set(named_ids)
     foreign = sorted(named - {p["id"] for p in payments})
     if foreign:  # P1: a payment id written in the ticket that is not on this account
-        return [_refuse(request, "P1.not_their_payment", "refund_not_yours", {"named": foreign})]
+        return _refuse(request, "P1.not_their_payment", "refund_not_yours", {"named": foreign})
 
     past = sorted((p for p in payments if parse_time(p["created_at"]) <= ticket_date),
                   key=lambda p: (parse_time(p["created_at"]), p["id"]))
     if not past:
-        return [_refuse(request, "P2.no_payment", "refund_no_payment", {})]
+        return _refuse(request, "P2.no_payment", "refund_no_payment", {})
 
     # A claim of a double charge is only checked as such. Other wordings are checked against both cases.
     checks = {"refund_charged_twice": [_duplicates], "refund_renewal": [_renewal]}.get(
@@ -60,9 +61,9 @@ def refund(request: str, payments: List[dict], subscriptions: List[dict], ticket
     for check in checks:
         due, rule, template, facts = check(past, subscriptions, ticket_date, named)
         if due:
-            return [_pay_back(request, rule, p, facts, set(pending_approvals)) for p in due]
+            return _pay_back(request, rule, due, facts, set(pending_approvals))
         refusal = _refuse(request, rule, template, facts)
-    return [refusal]
+    return refusal
 
 
 def _duplicates(past, subscriptions, ticket_date, named):
@@ -113,18 +114,19 @@ def _renewal(past, subscriptions, ticket_date, named):
     return [payment], rule, "", facts
 
 
-def _pay_back(request, rule, payment, facts, pending_approvals) -> Decision:
-    amount, pid = payment["amount_cents"], payment["id"]
-    params = {"amount_cents": amount, "currency": payment["currency"]}
-    facts = {**facts, "payment": pid, "amount_cents": amount, "limit_cents": REFUND_LIMIT_CENTS}
-    if amount <= REFUND_LIMIT_CENTS and payment["currency"] == "EUR":
-        body = {"payment_id": pid, "amount_cents": amount}
-        return Decision(request, rule, "resolved", "refund_done", params, [Action("refund", "/refunds", body, pid)], facts)
+def _pay_back(request, rule, due: List[dict], facts, pending_approvals) -> Decision:
+    """Usually one payment. After a triple charge there are two, and the limit then applies to their sum."""
+    total = sum(p["amount_cents"] for p in due)
+    params = {"amount_cents": total, "currency": due[0]["currency"]}
+    facts = {**facts, "to_refund": [p["id"] for p in due], "total_cents": total, "limit_cents": REFUND_LIMIT_CENTS}
+    bodies = {p["id"]: {"payment_id": p["id"], "amount_cents": p["amount_cents"]} for p in due}
+    if total <= REFUND_LIMIT_CENTS and params["currency"] == "EUR":
+        actions = [Action("refund", "/refunds", body, pid) for pid, body in bodies.items()]
+        return Decision(request, rule, "resolved", "refund_done", params, actions, facts)
     # P3: above the limit, or in a currency the limit does not cover. A human decides on the full amount.
-    actions = []
-    if pid not in pending_approvals:  # an earlier ticket may already have asked
-        body = {"kind": "refund", "payment_id": pid, "amount_cents": amount}
-        actions = [Action("approval", "/approvals", body, pid)]
+    # An earlier ticket may already have asked, so skip what is pending.
+    actions = [Action("approval", "/approvals", {"kind": "refund", **body}, pid)
+               for pid, body in bodies.items() if pid not in pending_approvals]
     return Decision(request, rule + "+P3.limit", "pending_review", "refund_approval", params, actions, facts)
 
 

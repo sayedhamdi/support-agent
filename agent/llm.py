@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -29,16 +30,25 @@ class Ollama:
     def check(self) -> None:
         self._post("/api/show", {"model": self.model}, timeout=30)
 
+    def digest(self) -> str:
+        """Identifies the exact weights: a tag such as qwen3.5:4b can point to a new build one day."""
+        with self.opener.open(self.url + "/api/tags", timeout=30) as response:
+            models = json.loads(response.read())["models"]
+        return next((m["digest"][:12] for m in models if m["name"] in (self.model, self.model + ":latest")), "unknown")
+
     def ask(self, purpose: str, system: str, user: str, schema: dict, log: Callable[..., None]) -> dict:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         options = {"temperature": 0, "seed": self.seed, "num_ctx": 4096, "num_predict": 300}
+        log("asking", {"purpose": purpose, "model": self.model})
+        queued = time.monotonic()
         with self.slots:
+            waited = time.monotonic() - queued
             reply = self._post("/api/chat", {"model": self.model, "messages": messages, "format": schema, "think": False,
                                              "stream": False, "keep_alive": "10m", "options": options}, timeout=600)
         raw = reply["message"]["content"]
         log("model", {"purpose": purpose, "model": self.model, "options": options, "messages": messages, "raw": raw,
                       "tokens_in": reply.get("prompt_eval_count"), "tokens_out": reply.get("eval_count"),
-                      "load_ms": reply.get("load_duration", 0) / 1e6}, ms=reply.get("total_duration", 0) / 1e6)
+                      "waited_ms": waited * 1000, "load_ms": reply.get("load_duration", 0) / 1e6}, ms=reply.get("total_duration", 0) / 1e6)
         return parse(raw)
 
     def _post(self, path: str, body: dict, timeout: int) -> dict:
@@ -65,6 +75,9 @@ class Recorded:
 
     def check(self) -> None:
         pass
+
+    def digest(self) -> str:
+        return "recorded"
 
     def ask(self, purpose: str, system: str, user: str, schema: dict, log: Callable[..., None]) -> dict:
         matches: List[dict] = [answer for text, answer in self.answers[purpose] if text in user]

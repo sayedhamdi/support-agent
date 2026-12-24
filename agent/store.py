@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS actions (
 CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY, ticket_id TEXT NOT NULL, run_id TEXT NOT NULL, at REAL NOT NULL,
   step TEXT NOT NULL, ms REAL, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, about TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS events_by_ticket ON events (ticket_id, id);
 """
 
@@ -99,6 +100,14 @@ class Store:
             [(ticket_id, a["kind"], a["path"], json.dumps(a["body"], ensure_ascii=False), a["key"]) for a in actions])
 
     # --- trace ---
+    def describe_run(self, about: dict) -> None:
+        with self.lock, self.db:
+            self.db.execute("INSERT OR REPLACE INTO runs VALUES (?, ?)", (self.run_id, json.dumps(about)))
+
+    def about_run(self, run_id: str) -> dict:
+        rows = self._all("SELECT about FROM runs WHERE run_id = ?", run_id)
+        return json.loads(rows[0]["about"]) if rows else {}
+
     def event(self, ticket_id: str, step: str, data: Any, ms: Optional[float] = None) -> None:
         with self.lock, self.db:
             self.db.execute("INSERT INTO events (ticket_id, run_id, at, step, ms, data) VALUES (?, ?, ?, ?, ?, ?)",

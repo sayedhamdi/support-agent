@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import re
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from typing import Callable, List, Tuple
@@ -33,7 +32,7 @@ class Runner:
         """Returns how many tickets could not be finished."""
         queues: dict = {}
         for ticket in {t["ticket_id"]: t for t in tickets}.values():  # a repeated ticket runs once
-            queues.setdefault(ticket["customer_id"], []).append(ticket)
+            queues.setdefault(str(ticket.get("customer_id")), []).append(ticket)
         with ThreadPoolExecutor(WORKERS) as pool:
             return sum(pool.map(self._customer, queues.values()))
 
@@ -41,7 +40,7 @@ class Runner:
         """One customer's tickets run one after another: two at once could both see an unrefunded
         payment. Tickets that already have a plan go first, because their writes may be half sent."""
         failed = 0
-        for ticket in sorted(tickets, key=lambda t: (not self.store.has_plan(t["ticket_id"]), t["created_at"], t["ticket_id"])):
+        for ticket in sorted(tickets, key=lambda t: (not self.store.has_plan(t["ticket_id"]), str(t.get("created_at")), t["ticket_id"])):
             tid = ticket["ticket_id"]
             if self.store.is_done(tid):
                 continue
@@ -62,26 +61,31 @@ class Runner:
             log("resumed", {"pending": [a["key"] for a in self.store.pending(tid)]})
         else:
             log("ticket", ticket)
-            started = time.monotonic()
             language, name, decisions = self.decide(ticket, log)
             for d in decisions:
                 log("decision", {"request": d.request, "rule": d.rule, "facts": d.facts, "status": d.status,
                                  "actions": [f"{a.kind} {a.target}" for a in d.actions]})
             plan = self.plan(tid, language, name, decisions)
-            log("plan", plan, ms=(time.monotonic() - started) * 1000)
-            self.store.save_plan(tid, ticket["customer_id"], language, plan)
+            log("plan", plan)
+            self.store.save_plan(tid, str(ticket.get("customer_id")), language, plan)
         self.execute(tid, log)
 
     def decide(self, ticket: dict, log: Callable) -> Tuple[str, str, List[Decision]]:
         """Reads only. Returns the reply language, the customer's first name and the decisions."""
-        text, cid = ticket["text"], ticket["customer_id"]
+        text = ticket["text"] if isinstance(ticket.get("text"), str) else ""
         understood = self._understand(text, log)
         alarms = safety.alarms(text)
         log("safety", {"model": understood.in_danger if understood else None, "keywords": alarms})
         language = understood.language if understood else detect(text, "fr")
+        if understood:  # after the corrections made by code, so it can differ from the model's raw answer
+            log("understood", {"language": language, "requests": understood.requests})
         if alarms or (understood and understood.in_danger):
             # P6: nothing else happens, so we do not even look at the payments.
             return language, "", [policy.safety(alarms or ["flagged by the model"])]
+        problem = _malformed(ticket)
+        if problem:  # checked after safety, so that a danger in a broken ticket is still seen
+            return language, "", [policy.hand_over("unknown", "malformed ticket", f"Malformed ticket: {problem}", "handed_over")]
+        cid = ticket["customer_id"]
         if understood is None:
             return language, "", [policy.hand_over("unknown", "no usable model answer",
                                                    "The agent could not read this ticket", "handed_over")]
@@ -107,8 +111,8 @@ class Runner:
         decisions: List[Decision] = []
         for request in requests:
             if request.startswith("refund_"):
-                decisions += policy.refund(request, payments, subscriptions, parse_time(ticket["created_at"]), named_payments,
-                                           [a["payment_id"] for a in approvals if a["kind"] == "refund"])
+                decisions.append(policy.refund(request, payments, subscriptions, parse_time(ticket["created_at"]), named_payments,
+                                               [a["payment_id"] for a in approvals if a["kind"] == "refund"]))
             elif request == "cancel_subscription":
                 decisions.append(policy.cancel(subscriptions))
             elif request == "delete_account":
@@ -182,6 +186,18 @@ class Runner:
         plan = rest + [escalation, _reply(tid, "pending_review", text, [])]
         log("fall_back", {"error": error, "plan": [a["key"] for a in plan]})
         self.store.replace_rest(tid, action["id"], error, plan)
+
+
+def _malformed(ticket: dict) -> str:
+    """What is missing or wrong in the ticket, or an empty string."""
+    for name in ("customer_id", "text", "created_at"):
+        if not isinstance(ticket.get(name), str):
+            return f"{name} is missing or not text"
+    try:
+        parse_time(ticket["created_at"])
+    except ValueError:
+        return "created_at is not a date"
+    return ""
 
 
 def _reply(tid: str, status: str, text: str, sources: List[str]) -> dict:

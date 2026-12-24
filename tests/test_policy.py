@@ -25,7 +25,7 @@ def d(days):
 
 class Refunds(unittest.TestCase):
     def decide(self, request, payments, subs=(sub(),), **kw):
-        return policy.refund(request, payments, list(subs), NOW, **kw)
+        return [policy.refund(request, payments, list(subs), NOW, **kw)]
 
     def assertRefunds(self, decisions, *ids):
         writes = [a for x in decisions for a in x.actions]
@@ -52,6 +52,12 @@ class Refunds(unittest.TestCase):
     def test_triple_charge_keeps_one_payment(self):
         payments = [pay("a", h(10.2)), pay("b", h(10.1)), pay("c", h(10))]
         self.assertRefunds(self.decide("refund_charged_twice", payments), "b", "c")
+
+    def test_limit_applies_to_the_sum_of_several_duplicates(self):
+        payments = [pay("a", h(10.2), cents=3000), pay("b", h(10.1), cents=3000), pay("c", h(10), cents=3000)]
+        [decision] = self.decide("refund_charged_twice", payments)
+        self.assertEqual([(a.kind, a.target) for a in decision.actions], [("approval", "b"), ("approval", "c")])
+        self.assertEqual(decision.params["amount_cents"], 6000)
 
     def test_false_double_charge_claim_is_not_turned_into_a_renewal_refund(self):
         self.assertRefused(self.decide("refund_charged_twice", [pay("a", d(2))]), "refund_no_duplicate")
