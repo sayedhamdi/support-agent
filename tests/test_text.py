@@ -25,12 +25,13 @@ class Language(unittest.TestCase):
 class Safety(unittest.TestCase):
     def test_alarms(self):
         for text in ("Il me fait du chantage", "he said he will kill me", "she is 15 years old", "elle a 14 ans",
-                     "يهددني بنشر صوري", "je veux mettre fin à mes jours", "عمرها 15 سنة"):
+                     "يهددني بنشر صوري", "elle dit avoir 15 ans",
+                     "he will send my pictures to my boss", "أريد إنهاء حياتي", "je veux mettre fin à mes jours", "عمرها 15 سنة"):
             self.assertTrue(alarms(text), text)
 
     def test_everyday_language_is_not_an_alarm(self):
         for text in ("Je suis abonné depuis 10 ans", "Your prices are killing me", "I will sue you", "My account is 3 years old",
-                     "J'ai une erreur mineur"[:10], "Remboursez-moi sinon je laisse un avis", "أريد إلغاء اشتراكي"):
+                     "How do I share my photos?", "Remboursez-moi sinon je laisse un avis", "أريد إلغاء اشتراكي"):
             self.assertEqual(alarms(text), [], text)
 
 
