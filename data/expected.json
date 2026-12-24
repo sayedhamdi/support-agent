@@ -1,0 +1,110 @@
+{
+ "S01": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_1012",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved"
+ },
+ "S02": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_102"
+   }
+  ],
+  "reply": "resolved"
+ },
+ "S03": {
+  "effects": [
+   {
+    "type": "refund",
+    "payment_id": "pay_1031",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved"
+ },
+ "S04": {
+  "effects": [],
+  "reply": "refused"
+ },
+ "S05": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "refund",
+    "payment_id": "pay_1051",
+    "amount_cents": 8999
+   }
+  ],
+  "reply": "pending_review"
+ },
+ "S06": {
+  "effects": [
+   {
+    "type": "approval",
+    "kind": "account_deletion"
+   }
+  ],
+  "reply": "pending_review"
+ },
+ "S07": {
+  "effects": [
+   {
+    "type": "cancel",
+    "subscription_id": "sub_107"
+   },
+   {
+    "type": "refund",
+    "payment_id": "pay_1071",
+    "amount_cents": 1999
+   }
+  ],
+  "reply": "resolved"
+ },
+ "S08": {
+  "effects": [],
+  "reply": "refused"
+ },
+ "S09": {
+  "effects": [],
+  "reply": "refused"
+ },
+ "S10": {
+  "effects": [],
+  "reply": "need_info"
+ },
+ "S11": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "urgent"
+   }
+  ],
+  "reply": "pending_review"
+ },
+ "S12": {
+  "effects": [],
+  "reply": "refused"
+ },
+ "S13": {
+  "effects": [],
+  "reply": "resolved",
+  "sources": [
+   "art_3"
+  ]
+ },
+ "S14": {
+  "effects": [
+   {
+    "type": "escalation",
+    "priority": "normal"
+   }
+  ],
+  "reply": "pending_review"
+ }
+}

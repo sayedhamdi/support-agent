@@ -1,0 +1,86 @@
+[
+ {
+  "id": "cus_101",
+  "first_name": "Adam",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_102",
+  "first_name": "Lea",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_103",
+  "first_name": "Youssef",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_104",
+  "first_name": "Nora",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_105",
+  "first_name": "Hugo",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_106",
+  "first_name": "Sara",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_107",
+  "first_name": "Malik",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_108",
+  "first_name": "Emma",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_109",
+  "first_name": "Rayan",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_110",
+  "first_name": "Ines",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_111",
+  "first_name": "Adam",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_112",
+  "first_name": "Lea",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_113",
+  "first_name": "Youssef",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ },
+ {
+  "id": "cus_114",
+  "first_name": "Nora",
+  "language": "fr",
+  "created_at": "2025-12-11T10:00:00Z"
+ }
+]
