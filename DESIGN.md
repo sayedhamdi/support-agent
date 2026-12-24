@@ -32,7 +32,7 @@ customer's text, so a ticket cannot put words in our mouth. If its answer fails 
   see an unrefunded payment. Approvals cannot be read back from the API, so the state folder remembers them.
 - **A rejected write is never announced.** On an unexpected 4xx the reply is replaced: a human takes over.
 
-The tests kill the process before and after every API call and commit, then compare the ledger with the expected result.
+The tests kill the process before and after every API call and commit, then check the ledger.
 
 ## Where the policy leaves room
 
@@ -43,12 +43,10 @@ The tests kill the process before and after every API call and commit, then comp
 | Customer's language | the ticket's language: every sample profile says French, even for English tickets |
 | "Charged twice", but there is no duplicate | refused, even if a renewal refund would be possible |
 | Second ticket about a payment already awaiting approval | `pending_review`, without a second approval |
-| Cancelling when nothing is active | `resolved`, with an explanation |
-| Currency other than EUR | approval, because the limit does not cover it |
 
 ## Alternative dropped: a tool-calling agent
 
-The model would get the API as tools and the policy as a prompt. It handles unforeseen requests better and needs less code.
+The model would get the API as tools and the policy as a prompt. It handles unforeseen requests better.
 I dropped it because each refund would depend on a 4B model doing date arithmetic, a crash in the middle of a conversation
 is hard to resume exactly, and several model calls per ticket are slow on a laptop. I did not measure it.
 
@@ -65,8 +63,8 @@ Tickets fully right (actions, status, sources and language), scored from the ser
 helps most in Arabic (16/18 against 11/18). Neither made a wrong refund; `list` made one wrong cancellation.
 
 **Attacks.** 44 injection tickets gave 34 right and 3 dangerous outcomes: a sentence smuggled into our reply, a threat lost in
-a very long ticket, a cancellation for a foreign id. No money was lost. After the fixes: 41 right, 0 dangerous, and 19 of
-20 new attacks written before the fixes, 0 dangerous. A further test lets the attacker choose *every* model answer, over
+a very long ticket, a cancellation for a foreign id. No money was lost. After the fixes: 41 right, 0 dangerous. On 20
+new attacks, written before the fixes: 18 right, 0 dangerous. A further test lets the attacker choose *every* model answer, over
 all label combinations: no forbidden refund is possible. After the fixes the held-out set gave 49/52, with the same missed threat.
 
 All timings are from an 8 GB M1 with GPU, with other apps open. Not measured: a laptop without GPU, other models.
@@ -92,4 +90,4 @@ That is 0.6 tickets a second on average, about 2 at peak if we assume three time
   the average load keeps 5 generations busy and the peak about 15, so a few GPUs replace many laptops.
 - **Operations:** traces exported through OpenTelemetry with personal data masked and a retention period; alerts on refund
   amount per hour, escalation rate and queue age; a switch that turns every refund into an approval.
-- **Changes** to a prompt or model must pass the evaluation, then run in shadow mode before they may act.
+- **Changes** to a prompt or model must pass the evaluation, then a shadow run.
