@@ -9,6 +9,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Runs server.py as it is, minus one thing: Python's HTTP server looks up its own host name when it starts,
+# and that DNS lookup can take many seconds on some Macs. The tests start about 80 servers.
+WITHOUT_LOOKUP = ("import runpy, socket, sys; socket.getfqdn = lambda name='': name; "
+                  "sys.argv.pop(0); runpy.run_path(sys.argv[0], run_name='__main__')")
 
 
 class Server:
@@ -17,7 +21,7 @@ class Server:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
         self.url, self.ledger_file = f"http://127.0.0.1:{port}", Path(folder) / "ledger.jsonl"
-        self.command = [sys.executable, str(ROOT / "server.py"), "--data", str(data), "--port", str(port),
+        self.command = [sys.executable, "-c", WITHOUT_LOOKUP, str(ROOT / "server.py"), "--data", str(data), "--port", str(port),
                    "--ledger", str(self.ledger_file), "--seed", str(seed)] + (["--faults"] if faults else [])
         self.start("--reset")
 

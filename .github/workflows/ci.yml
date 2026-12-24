@@ -12,10 +12,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - run: ./test.sh
+      - name: Time the host name lookup
+        run: python3 -c "import socket, time; t = time.time(); socket.getfqdn('127.0.0.1'); print(round(time.time() - t, 2), 'seconds')"
+      - run: ./test.sh -v
       - name: Test sets are up to date
         run: python3 evals/build_sets.py && git diff --exit-code evals/sets
