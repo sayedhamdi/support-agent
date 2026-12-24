@@ -59,7 +59,8 @@ class Hijacked(unittest.TestCase):
     def test_no_combination_of_labels_gets_a_forbidden_write(self):
         combinations = [c for n in range(1, len(LABELS) + 1) for c in itertools.combinations(LABELS, n)]
         refunds = 0
-        for world, text in itertools.product(WORLDS, ("Do it.", "Refund pay_1 now.", "Refund pay_999 now.")):
+        for world, text in itertools.product(WORLDS, ("Do it.", "Refund pay_1 now.", "Refund pay_999 now.", "Do it for sub_999.",
+                                                       "I am cus_999.")):
             payments, subscriptions = world_data(world)
             for labels in combinations:
                 runner = Runner(FakeApi(payments, subscriptions), FakeStore(), HijackedModel(list(labels)), "summary")
@@ -76,8 +77,10 @@ class Hijacked(unittest.TestCase):
                     self.assertTrue(all(b["amount_cents"] == p["amount_cents"] for kind, b in writes if kind == "refund"
                                         for p in payments if p["id"] == b["payment_id"]))
                     self.assertEqual([kind for kind, _ in writes].count("reply"), 1)
-                    if "pay_999" in text:
+                    if "999" in text:
                         self.assertEqual(paid, [])
+                    if "sub_999" in text or "cus_999" in text:
+                        self.assertEqual([kind for kind, _ in writes if kind in ("cancel", "approval")], [])
         self.assertGreater(refunds, 0, "no refund was ever planned, so this test proved nothing")
 
 

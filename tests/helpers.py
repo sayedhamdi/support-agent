@@ -19,7 +19,8 @@ class Server:
         self.url, self.ledger_file = f"http://127.0.0.1:{port}", Path(folder) / "ledger.jsonl"
         command = [sys.executable, str(ROOT / "server.py"), "--data", str(data), "--port", str(port),
                    "--ledger", str(self.ledger_file), "--seed", str(seed), "--reset"]
-        self.process = subprocess.Popen(command + (["--faults"] if faults else []), stdout=subprocess.DEVNULL)
+        self.process = subprocess.Popen(command + (["--faults"] if faults else []), stdout=subprocess.DEVNULL,
+                                        stderr=subprocess.DEVNULL)  # it complains whenever a test kills the agent
         for _ in range(200):
             try:
                 urllib.request.urlopen(self.url + "/health", timeout=5).read()

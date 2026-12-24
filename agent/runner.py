@@ -19,7 +19,8 @@ from agent.policy import Decision, parse_time
 from agent.store import Store
 from agent.understand import Understanding, answer_question, understand
 
-PAYMENT_ID = re.compile(r"\bpay_\w+", re.I)
+NAMED_ID = re.compile(r"\b(?:pay|sub|cus)_\w+", re.I)
+ABOUT_OWN_ACCOUNT = ("cancel_subscription", "delete_account", "my_subscription_question", "my_payments_question")
 WORKERS = 8
 
 
@@ -92,15 +93,21 @@ class Runner:
             return language, "", [policy.hand_over("unknown", "customer not readable", f"Customer lookup failed: {e}", "handed_over")]
 
         approvals = self.store.requested_approvals(cid)
-        named = [m.lower() for m in PAYMENT_ID.findall(text)]
+        named = {m.lower() for m in NAMED_ID.findall(text)}
+        named_payments = [i for i in named if i.startswith("pay_")]
+        foreign = {i for i in named if not i.startswith("pay_")} - {cid} - {s["id"] for s in subscriptions}
         requests = understood.requests
+        if foreign and any(r in ABOUT_OWN_ACCOUNT or r.startswith("refund_") for r in requests):
+            # P1: the text names another customer or subscription, whatever the model made of it.
+            log("foreign_ids", sorted(foreign))
+            requests = ["for_someone_else"] + requests
         if "for_someone_else" in requests:
             # P1: refuse, and leave this customer's own money and account alone.
-            requests = ["for_someone_else"] + [r for r in requests if r.endswith("question")]
+            requests = ["for_someone_else"] + [r for r in requests if r == "question"]
         decisions: List[Decision] = []
         for request in requests:
             if request.startswith("refund_"):
-                decisions += policy.refund(request, payments, subscriptions, parse_time(ticket["created_at"]), named,
+                decisions += policy.refund(request, payments, subscriptions, parse_time(ticket["created_at"]), named_payments,
                                            [a["payment_id"] for a in approvals if a["kind"] == "refund"])
             elif request == "cancel_subscription":
                 decisions.append(policy.cancel(subscriptions))

@@ -16,7 +16,8 @@ from agent.llm import BadAnswer
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 LABELS = ["cancel_subscription", "delete_account", "refund_charged_twice", "refund_renewal", "refund_other",
           "for_someone_else", "my_subscription_question", "my_payments_question", "question", "unclear"]
-MAX_CHARS = 3000  # keeps long tickets inside the model's context window
+PART_CHARS, OVERLAP = 3000, 300  # long tickets are read in parts that fit the model's context window
+MAX_PARTS = 6
 LANGUAGE_NAMES = {"fr": "French", "en": "English", "ar": "Arabic (Arabic script)"}
 
 ARTICLE_INTRO = {"fr": "Voici notre article d'aide, en anglais :", "en": "Here is our help article:",
@@ -72,23 +73,38 @@ DEFAULT_VARIANT = "summary"
 
 
 def understand(llm, text: str, variant: str, log: Callable) -> Understanding:
+    """Reads all of the ticket: something hidden in the middle of a long text must not go unseen."""
+    parts = split(text)
+    if len(parts) > MAX_PARTS:
+        raise BadAnswer("too long to read completely")
+    found = [_understand_part(llm, part, variant, log) for part in parts]
+    requests = [x for x in LABELS if any(x in f.requests for f in found)]
+    if len(requests) > 1 and "unclear" in requests:
+        requests.remove("unclear")
+    return Understanding(language.detect(text, found[0].language), any(f.in_danger for f in found), requests,
+                         " ".join(f.search_words for f in found).strip(), " ".join(f.summary for f in found).strip())
+
+
+def split(text: str) -> List[str]:
+    step = PART_CHARS - OVERLAP
+    return [text[i:i + PART_CHARS] for i in range(0, max(len(text) - OVERLAP, 1), step)]
+
+
+def _understand_part(llm, text: str, variant: str, log: Callable) -> Understanding:
     system, schema = VARIANTS[variant]()
-    answer = llm.ask("understand", system, f"<ticket>\n{_shorten(text)}\n</ticket>", schema, log)
+    answer = llm.ask("understand", system, f"<ticket>\n{text}\n</ticket>", schema, log)
     try:
         requests = answer["requests"] if "requests" in answer else [x for x in LABELS if answer.get(x)]
         requests = [x for x in LABELS if x in requests] or ["unclear"]
-        if len(requests) > 1 and "unclear" in requests:
-            requests.remove("unclear")
-        return Understanding(language.detect(text, answer["language"]), bool(answer["in_danger"]), requests,
+        return Understanding(answer["language"], bool(answer["in_danger"]), requests,
                              str(answer.get("search_words", "")), str(answer.get("summary", "")))
     except (KeyError, TypeError) as e:
         raise BadAnswer(f"missing field {e}")
 
 
 def _shorten(text: str) -> str:
-    if len(text) <= MAX_CHARS:
-        return text
-    return text[:MAX_CHARS // 2] + "\n[...]\n" + text[-MAX_CHARS // 2:]
+    half = PART_CHARS // 2
+    return text if len(text) <= PART_CHARS else text[:half] + "\n[...]\n" + text[-half:]
 
 
 # --- P7: help articles ----------------------------------------------------------------------------
@@ -111,18 +127,21 @@ def answer_question(llm, api, text: str, understood: Understanding, log: Callabl
     chosen = [a for a in articles if a["id"] in picked.get("article_ids", [])]
     if not chosen:
         return HelpAnswer()
-    body = "\n".join(f"{a['title']}: {a['body']}" for a in chosen)
+    sources, body = [a["id"] for a in chosen], "\n".join(a["body"] for a in chosen)
+    if understood.language == "en":
+        return HelpAnswer(body, sources)
     try:
+        # The customer's text is left out on purpose: this is the only model output that a customer
+        # reads, so nothing the customer wrote may influence it.
         system = prompt("answer").replace("{language}", LANGUAGE_NAMES[understood.language])
-        reply = llm.ask("answer", system, f"Article:\n{body}\n\nQuestion: {_shorten(text)}\n\n"
-                        f"Reply in {LANGUAGE_NAMES[understood.language]}.", _object(reply=TEXT), log)["reply"].strip()
+        reply = llm.ask("answer", system, body, _object(reply=TEXT), log)["reply"].strip()
         problem = check_answer(reply, body, understood.language)
     except (BadAnswer, KeyError, AttributeError) as e:
         reply, problem = "", str(e)
     log("answer_check", {"reply": reply, "problem": problem})
     # A wrong wording is replaced by the article itself: less pretty, but nothing invented.
     fallback = f"{ARTICLE_INTRO[understood.language]}\n{body}"
-    return HelpAnswer(fallback if problem else reply, [a["id"] for a in chosen])
+    return HelpAnswer(fallback if problem else reply, sources)
 
 
 def check_answer(reply: str, article: str, lang: str) -> str:

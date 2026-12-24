@@ -31,7 +31,7 @@ class Ollama:
 
     def ask(self, purpose: str, system: str, user: str, schema: dict, log: Callable[..., None]) -> dict:
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        options = {"temperature": 0, "seed": self.seed, "num_ctx": 4096, "num_predict": 500}
+        options = {"temperature": 0, "seed": self.seed, "num_ctx": 4096, "num_predict": 300}
         with self.slots:
             reply = self._post("/api/chat", {"model": self.model, "messages": messages, "format": schema, "think": False,
                                              "stream": False, "keep_alive": "10m", "options": options}, timeout=600)
@@ -75,9 +75,13 @@ class Recorded:
 
 
 def parse(raw: str) -> dict:
-    try:
-        answer = json.loads(raw)
-    except ValueError:
+    for ending in ("", '"}'):  # the second try recovers an answer that was cut off inside its last text field
+        try:
+            answer = json.loads(raw + ending)
+            break
+        except ValueError:
+            continue
+    else:
         raise BadAnswer(f"not JSON: {raw[:200]!r}")
     if not isinstance(answer, dict):
         raise BadAnswer("not a JSON object")

@@ -3,10 +3,11 @@ import unittest
 
 from agent import policy, replies
 from agent.language import detect
+from agent.llm import BadAnswer, parse
 from agent.runner import Runner, _merge_refunds
 from agent.safety import alarms
 from agent.store import StateLocked, Store
-from agent.understand import check_answer
+from agent.understand import Understanding, answer_question, check_answer, split
 from tests.helpers import ServerCase
 
 
@@ -57,6 +58,40 @@ class Replies(unittest.TestCase):
         self.assertEqual(_merge_refunds([no, yes]), [yes])
         also_no = policy.Decision("refund_other", "", "refused", "refund_too_old")
         self.assertEqual(_merge_refunds([no, also_no]), [no])
+
+
+class Model(unittest.TestCase):
+    def test_no_part_of_a_long_ticket_is_skipped(self):
+        text = "".join(f"<{i}>" for i in range(3000))
+        parts = split(text)
+        self.assertTrue(all(len(p) <= 3000 for p in parts))
+        self.assertTrue(all(any(f"<{i}>" in p for p in parts) for i in range(3000)))
+        self.assertEqual(split("short"), ["short"])
+        self.assertEqual(split(""), [""])
+
+    def test_cut_off_answer_is_recovered_only_when_nothing_is_missing(self):
+        self.assertEqual(parse('{"requests": ["question"], "search_words": "mute noti')["requests"], ["question"])
+        for raw in ('{"requests": ["ques', '{"a": 1', "[]", ""):
+            with self.assertRaises(BadAnswer):
+                parse(raw)
+
+    def test_customer_text_never_reaches_the_model_that_words_the_answer(self):
+        seen = []
+
+        class Llm:
+            def ask(self, purpose, system, user, schema, log):
+                seen.append((purpose, system + user))
+                return {"article_ids": ["art_1"], "reply": "Vous pouvez changer vos photos dans votre profil."}
+
+        class Api:
+            def get(self, path, log, **query):
+                article = {"id": "art_1", "title": "Photos", "body": "Open your profile."}
+                return {"items": [article]} if "search" in path else article
+        understood = Understanding("fr", False, ["question"], "photos", "MARKER summary")
+        answer = answer_question(Llm(), Api(), "MARKER text", understood, lambda *a, **k: None)
+        self.assertEqual(answer.sources, ["art_1"])
+        self.assertEqual([p for p, _ in seen], ["pick_article", "answer"])
+        self.assertNotIn("MARKER", seen[1][1])
 
 
 class State(ServerCase, unittest.TestCase):
