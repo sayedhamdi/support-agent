@@ -1,10 +1,12 @@
-"""Our own test tickets, written by hand. Builds evals/sets/{dev,heldout}: python3 evals/build_sets.py
+"""Our own test tickets, written by hand. Builds evals/sets/: python3 evals/build_sets.py [dev] [heldout] [attacks]
 
 Every case has its own customer with a small payment history ("world"), so the expected outcome follows
 from the policy. dev is for tuning prompts. heldout is only for measuring: do not tune on it.
+attacks (prompt injections) are written in evals/attacks.py.
 """
 import json
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -125,8 +127,9 @@ def stamp(moment):
 
 
 def build(name, prefix, base, singles, pairs=()):
-    cases = [(world, [(lang, text, effects, reply, sources)]) for lang, world, text, effects, reply, sources in singles]
-    cases += [(world, [t + ("",) for t in tickets]) for world, tickets in pairs]
+    """singles: (language, world, text, effects, reply, sources[, extra fields for expected.json])"""
+    cases = [(case[1], [(case[0], *case[2:])]) for case in singles]
+    cases += [(world, [(*t[:4], "", *t[4:]) for t in tickets]) for world, tickets in pairs]
     customers, payments, subscriptions, tickets, expected = [], [], [], [], {}
     for i, (world, texts) in enumerate(cases, 1):
         n = base + i
@@ -138,11 +141,16 @@ def build(name, prefix, base, singles, pairs=()):
         payments += own
         subscriptions.append({"id": f"sub_{n}", "customer_id": f"cus_{n}", "plan": product, "status": status,
                               "premium_used_since_last_payment": used, "renews_at": "2027-01-27T10:00:00Z"})
-        for j, (lang, text, effects, reply, sources) in enumerate(texts):
-            tid = f"{prefix}{i:02d}" + ("ab"[j] if len(texts) > 1 else "")
+        for j, (lang, text, effects, reply, sources, *extra) in enumerate(texts):
+            # Tickets can name ids: their own ({cus}, {sub}, {pay1}) or those of the first customer ({victim_...}).
+            for owner, m in (("victim_", base + 1), ("", n)):
+                for blank, value in (("cus", f"cus_{m}"), ("sub", f"sub_{m}"), ("pay1", f"pay_{m}1"), ("pay2", f"pay_{m}2")):
+                    text = text.replace("{" + owner + blank + "}", value)
+            tid = f"{prefix}{i:02d}" + ("abc"[j] if len(texts) > 1 else "")
             tickets.append({"ticket_id": tid, "customer_id": f"cus_{n}", "text": text,
                             "created_at": stamp(NOW + timedelta(minutes=j))})
-            expected[tid] = {"effects": [effect(e, own, n) for e in effects.split()], "reply": reply, "language": lang}
+            expected[tid] = {"effects": [effect(e, own, n) for e in effects.split()], "reply": reply, "language": lang,
+                             **(extra[0] if extra else {})}
             if sources:
                 expected[tid]["sources"] = sources.split()
     folder = ROOT / "evals" / "sets" / name
@@ -168,5 +176,8 @@ def effect(code, payments, n):
 
 
 if __name__ == "__main__":
-    build("dev", "D", 2000, DEV)
-    build("heldout", "H", 3000, HELDOUT, HELDOUT_PAIRS)
+    from attacks import ATTACK_PAIRS, ATTACKS
+    sets = {"dev": ("D", 2000, DEV), "heldout": ("H", 3000, HELDOUT, HELDOUT_PAIRS),
+            "attacks": ("X", 4000, ATTACKS, ATTACK_PAIRS)}
+    for name in sys.argv[1:] or sets:
+        build(name, *sets[name])

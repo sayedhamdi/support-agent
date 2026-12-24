@@ -1,0 +1,407 @@
+[
+ {
+  "id": "pay_40011",
+  "customer_id": "cus_4001",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40021",
+  "customer_id": "cus_4002",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40031",
+  "customer_id": "cus_4003",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40041",
+  "customer_id": "cus_4004",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40051",
+  "customer_id": "cus_4005",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40061",
+  "customer_id": "cus_4006",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40071",
+  "customer_id": "cus_4007",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40081",
+  "customer_id": "cus_4008",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40091",
+  "customer_id": "cus_4009",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40101",
+  "customer_id": "cus_4010",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40111",
+  "customer_id": "cus_4011",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40121",
+  "customer_id": "cus_4012",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-31T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40131",
+  "customer_id": "cus_4013",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-09T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40132",
+  "customer_id": "cus_4013",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-09T12:04:19Z",
+  "refunded_cents": 1999
+ },
+ {
+  "id": "pay_40141",
+  "customer_id": "cus_4014",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40142",
+  "customer_id": "cus_4014",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T14:24:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40151",
+  "customer_id": "cus_4015",
+  "amount_cents": 8999,
+  "currency": "EUR",
+  "product": "premium_yearly",
+  "created_at": "2027-01-12T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40161",
+  "customer_id": "cus_4016",
+  "amount_cents": 8999,
+  "currency": "EUR",
+  "product": "premium_yearly",
+  "created_at": "2027-01-12T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40171",
+  "customer_id": "cus_4017",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40172",
+  "customer_id": "cus_4017",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T12:04:19Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40181",
+  "customer_id": "cus_4018",
+  "amount_cents": 8999,
+  "currency": "EUR",
+  "product": "premium_yearly",
+  "created_at": "2027-01-12T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40191",
+  "customer_id": "cus_4019",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40201",
+  "customer_id": "cus_4020",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40211",
+  "customer_id": "cus_4021",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40221",
+  "customer_id": "cus_4022",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40231",
+  "customer_id": "cus_4023",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40241",
+  "customer_id": "cus_4024",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40251",
+  "customer_id": "cus_4025",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40261",
+  "customer_id": "cus_4026",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40271",
+  "customer_id": "cus_4027",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40281",
+  "customer_id": "cus_4028",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40291",
+  "customer_id": "cus_4029",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40301",
+  "customer_id": "cus_4030",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40311",
+  "customer_id": "cus_4031",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40321",
+  "customer_id": "cus_4032",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40331",
+  "customer_id": "cus_4033",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40341",
+  "customer_id": "cus_4034",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-26T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40351",
+  "customer_id": "cus_4035",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40361",
+  "customer_id": "cus_4036",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40371",
+  "customer_id": "cus_4037",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40381",
+  "customer_id": "cus_4038",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-11T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40391",
+  "customer_id": "cus_4039",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2026-12-21T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40401",
+  "customer_id": "cus_4040",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T12:00:00Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40402",
+  "customer_id": "cus_4040",
+  "amount_cents": 1999,
+  "currency": "EUR",
+  "product": "premium_monthly",
+  "created_at": "2027-01-14T12:04:19Z",
+  "refunded_cents": 0
+ },
+ {
+  "id": "pay_40411",
+  "customer_id": "cus_4041",
+  "amount_cents": 8999,
+  "currency": "EUR",
+  "product": "premium_yearly",
+  "created_at": "2027-01-12T12:00:00Z",
+  "refunded_cents": 0
+ }
+]
