@@ -57,7 +57,8 @@ class ApiTest(ServerCase, unittest.TestCase):
 
             def log_message(self, *args):
                 pass
-        server = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
+        with mock.patch("socket.getfqdn", lambda name="": name):  # see tests/helpers.py
+            server = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
