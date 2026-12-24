@@ -92,6 +92,24 @@ class EndToEnd(ServerCase, unittest.TestCase):
         self.assertEqual([w["type"] for w in server.ledger()], ["escalation", "reply"])
 
 
+    def test_trace_explains_a_ticket_even_after_a_crash(self):
+        def trace(*args):
+            return subprocess.run([str(ROOT / "trace.sh"), "--state", str(self.folder / "state"), *args], capture_output=True,
+                                  text=True, check=True).stdout
+        server, tickets = self.serve(), [t for t in TICKETS if t["ticket_id"] == "S01"]
+        # Step 9 is just before the first write is sent: 3 reads and the saved plan take two steps each.
+        run(self.folder, server, tickets, (sys.executable, str(ROOT / "tests/crash_at.py"), "9"))
+        self.assertIn("INTERRUPTED", trace("S01"))
+        self.assertIn("S01 unfinished", trace())
+        run(self.folder, server, tickets)
+        text = trace("S01")
+        for part in ("charged_twice", "P2.duplicate_charge", "S01:refund:pay_1012", "resumed", "prompt=summary", "code="):
+            self.assertIn(part, text)
+        self.assertIn("S01 done", trace())
+        for line in trace("S01", "--full").splitlines():
+            if not line.startswith("---"):
+                json.loads(line)
+
     def test_malformed_tickets_do_not_stop_the_others(self):
         good, server = TICKETS[1], self.serve()
         broken = [{"ticket_id": "B1", "customer_id": "cus_103", "text": TICKETS[2]["text"]},

@@ -18,8 +18,8 @@ def short(event: dict) -> str:
     if step == "understood":
         return f"language {d['language']}, requests: {', '.join(d['requests'])}"
     if step == "model":
-        return f"{d['purpose']} ({d['model']}, {d.get('tokens_in')} tokens in, {d.get('tokens_out')} out, "
-                f"waited {d.get('waited_ms', 0) / 1000:.1f}s)\n{d['raw']}"
+        size = f"{d.get('tokens_in')} tokens in, {d.get('tokens_out')} out, waited {d.get('waited_ms', 0) / 1000:.1f}s"
+        return f"{d['purpose']} ({d['model']}, {size})\n{d['raw']}"
     if step == "safety":
         return f"model says danger: {d['model']}, keywords: {d['keywords'] or 'none'}"
     if step == "api":
