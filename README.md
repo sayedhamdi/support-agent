@@ -26,7 +26,7 @@ Run the second command again and it prints `nothing to do`. **When you restart t
 
 | Exit code | Meaning |
 |---|---|
-| 0 | every ticket is finished |
+| 0 | every ticket is finished. Tickets without a `ticket_id` cannot be answered and are only reported |
 | 1 | some tickets could not be finished, for example because the API stayed down. Run the same command again |
 | 2 | Ollama is not running or the model is missing. Nothing was sent |
 | 3 | another agent is using this state folder |
@@ -48,12 +48,13 @@ Traces contain what customers wrote, so treat the state folder as personal data.
 ```
 
 No model needed: they use recorded model answers against the real `server.py`. They include a `kill -9` before and after
-every API call and database commit, and repeated random kills with failures switched on.
+every API call and database commit, repeated random kills with failures switched on, an API that goes down and comes back,
+and malformed tickets.
 
 ## Evaluation
 
 ```bash
-./eval.sh                                                       # two prompts on every ticket set (slow: over an hour)
+./eval.sh                                                       # two prompts on every ticket set (slow: about an hour)
 ./eval.sh --options summary list --sets examples --runs 3       # stability from run to run
 ./eval.sh --options summary --sets attacks attacks2                # prompt injections
 ./eval.sh --options summary qwen3.5:2b/summary                  # another model: [model/]prompt
@@ -61,7 +62,9 @@ every API call and database commit, and repeated random kills with failures swit
 
 Each run starts a fresh server with failures on, runs `./run.sh`, and scores the server's ledger. The report shows how
 many tickets are fully right, how many had a dangerous outcome, whether runs agree, and the speed. Reports are in
-[evals/results](evals/results).
+[evals/results](evals/results); `final.md` and `final-stability.md` describe the current agent.
+
+Expect about 8 seconds of model time per ticket on an M1 with 8 GB, and about twice that without a GPU.
 
 | Set | Tickets | Use |
 |---|---|---|

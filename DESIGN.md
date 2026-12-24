@@ -8,11 +8,11 @@ ticket -> understand -> safety check -> get facts -> apply policy -> save plan -
 ```
 
 This is a fixed workflow, not an autonomous agent. The policy is short and exact, mistakes cost money, and every path
-through it is known in advance. A small model choosing its own API calls would add risk and bring nothing.
+through it is known in advance.
 
 | Left to the model | Handled in code |
 |---|---|
-| what is asked, as labels from a fixed list | ownership, dates, duplicates, the 50 EUR limit |
+| what is asked, as labels from a fixed list | ownership, dates, duplicates, the 50 EUR limit (also on the sum of several duplicates) |
 | a possible danger | keyword alarms: either alarm is enough to escalate |
 | the language, when the text does not make it obvious | which writes are made, the reply status |
 | which help article answers a question, and its translation | all other reply texts, from fixed templates |
@@ -46,38 +46,42 @@ The tests kill the process before and after every API call and commit, then chec
 
 ## Alternative dropped: a tool-calling agent
 
-The model would get the API as tools and the policy as a prompt. It handles unforeseen requests better.
-I dropped it because each refund would depend on a 4B model doing date arithmetic, a crash in the middle of a conversation
+The model would get the API as tools and the policy as a prompt. That copes better with requests nobody foresaw, but here
+those go to a human anyway. I dropped it because each refund would depend on a 4B model doing date arithmetic, a crash in the middle of a conversation
 is hard to resume exactly, and several model calls per ticket are slow on a laptop. I did not measure it.
 
 ## Evaluation
 
-Tickets fully right (actions, status, sources and language), scored from the server's ledger with failures on:
+Tickets fully right (actions, status, sources and language), scored from the server's ledger with failures on.
 
-| | 14 examples x 3 runs | 52 held-out tickets | Dangerous, held-out | Model time p50 / p95 |
+| Comparison of prompts, before the fixes | 14 examples x 3 runs | 52 held-out | Dangerous, held-out | Model time p50 |
 |---|---|---|---|---|
-| `summary` prompt (chosen) | 42/42, same outcome 14/14 | 48 (92%) | 1 | 7.1 / 14.9 s |
-| `list` prompt | 32/42, same outcome 13/14 | 40 (77%) | 2 | 6.0 / 33.1 s |
+| `summary` (chosen) | 42/42 | 48 (92%) | 1 | 7.1 s |
+| `list` | 32/42 | 40 (77%) | 2 | 6.0 s |
 
-`summary` makes the model write one sentence about what the customer wants before choosing labels. It costs a second and
-helps most in Arabic (16/18 against 11/18). Neither made a wrong refund; `list` made one wrong cancellation.
+`summary` makes the model write one sentence about what the customer wants before choosing labels. That costs a second and
+helps most in Arabic (16/18 against 11/18). I then attacked the agent with 44 injection tickets and fixed what worked: a
+sentence smuggled into our reply, a threat lost in a very long ticket, a cancellation naming someone else's subscription.
 
-**Attacks.** 44 injection tickets gave 34 right and 3 dangerous outcomes: a sentence smuggled into our reply, a threat lost in
-a very long ticket, a cancellation for a foreign id. No money was lost. After the fixes: 41 right, 0 dangerous. On 20
-new attacks, written before the fixes: 18 right, 0 dangerous. A further test lets the attacker choose *every* model answer, over
-all label combinations: no forbidden refund is possible. After the fixes the held-out set gave 49/52, with the same missed threat.
+| Final agent | Examples x 3 | Held-out | 44 attacks | 20 new attacks, written before the fixes |
+|---|---|---|---|---|
+| Fully right | 42/42, same outcome 14/14 | 49/52 | 41 (34 before) | 18 |
+| Dangerous | 0 | 1 | 0 (3 before) | 0 |
 
-All timings are from an 8 GB M1 with GPU, with other apps open. Not measured: a laptop without GPU, other models.
+No attack ever got a refund. A further test lets the attacker choose *every* model answer, over all label combinations: no
+forbidden refund is possible. Not compared: other models, and the tool-calling agent.
 
 ## What can still go wrong
 
 - **A wrong label within the customer's rights.** If the model reads "should I cancel?" as "cancel", the policy allows the
   cancellation. Only the evaluation protects against this. A confirmation step would be safer.
-- **A danger that neither the model nor the keywords notice.** This happened once, with blackmail in Tunisian Arabic typed in
-  Latin letters. A human still got the ticket, but as normal instead of urgent.
+- **A danger that neither the model nor the keywords notice.** The keyword list will always have gaps. The one dangerous
+  held-out case is blackmail in Tunisian Arabic typed in Latin letters: a human got it as normal instead of urgent.
 - **A badly translated help answer** that passes the checks, such as a menu name translated into French.
 - **A lost state folder.** Keys still prevent repeated writes, unless the ticket is now decided differently.
-- **Memory.** On an 8 GB Mac with other apps open, some model calls took over 100 s instead of 7 s, because of swapping.
+- **A different machine.** All results come from an 8 GB M1 with its GPU, where Ollama serves an Apple-specific build of the
+  model. Elsewhere the same name may give another build. On CPU, a similar model took 13 to 17 s per ticket, about twice as
+  long. With too little memory, single calls took over 100 s.
 
 ## Kubernetes, 50,000 tickets a day
 
