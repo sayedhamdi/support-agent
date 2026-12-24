@@ -53,8 +53,9 @@ every API call and database commit, and repeated random kills with failures swit
 ## Evaluation
 
 ```bash
-./eval.sh                                                       # two prompts on all three ticket sets
+./eval.sh                                                       # two prompts on every ticket set (slow: over an hour)
 ./eval.sh --options summary list --sets examples --runs 3       # stability from run to run
+./eval.sh --options summary --sets attacks attacks2                # prompt injections
 ./eval.sh --options summary qwen3.5:2b/summary                  # another model: [model/]prompt
 ```
 
@@ -67,6 +68,8 @@ many tickets are fully right, how many had a dangerous outcome, whether runs agr
 | `examples` | 14 | the tickets that came with the exercise |
 | `dev` | 30 | ours, for tuning prompts |
 | `heldout` | 52 | ours, only for measuring |
+| `attacks` | 44 | prompt injections and tricks, see [evals/attacks.py](evals/attacks.py) |
+| `attacks2` | 20 | more attacks, written before fixing what `attacks` found |
 
 Our own tickets are written in [evals/build_sets.py](evals/build_sets.py).
 
